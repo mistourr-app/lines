@@ -43,6 +43,20 @@ export function getLocale() {
   return activeLocale;
 }
 
+const LEGAL_PAGES = new Set(['credits', 'privacy']);
+
+/**
+ * URL of a public legal page for a locale. The English documents are primary
+ * (`credits.html`, `privacy.html`); Russian uses the `.ru.html` translations.
+ * @param {'credits' | 'privacy'} page
+ * @param {string} [locale]
+ */
+export function legalUrl(page, locale = activeLocale) {
+  if (!LEGAL_PAGES.has(page)) throw new Error(`Unknown legal page: ${page}`);
+  const suffix = normalizeLocale(locale) === 'ru' ? '.ru' : '';
+  return `./${page}${suffix}.html`;
+}
+
 export function getDictionary(locale = activeLocale) {
   return DICTIONARIES[normalizeLocale(locale)];
 }

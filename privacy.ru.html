@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-ds-theme="quiet-lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe4">
+<title>Приватность — A Quiet Lines</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = 'system';
+    try {
+      var data = JSON.parse(localStorage.getItem('quiet-lines.settings.v1') || 'null');
+      if (data && data.theme) theme = data.theme;
+    } catch (error) {}
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var resolved = theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+    resolved = resolved === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    root.dataset.dsTheme = resolved === 'dark' ? 'quiet-lines-dark' : 'quiet-lines';
+  })();
+</script>
+<link rel="stylesheet" href="./src/styles/base.css">
+<link rel="stylesheet" href="./src/styles/theme-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines-dark.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/quiet-grid.css">
+<style>
+  .legal {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding:
+      max(var(--ds-space-5), env(safe-area-inset-top))
+      max(var(--ds-space-4), env(safe-area-inset-right))
+      var(--ds-layout-bottom-inset)
+      max(var(--ds-space-4), env(safe-area-inset-left));
+  }
+
+  .legal__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-layout-tap-min);
+    color: var(--ds-text-primary);
+    font-size: var(--ds-font-size-md);
+    text-underline-offset: var(--ds-space-1);
+  }
+
+  .legal h1 {
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: var(--ds-font-tracking-tight);
+    line-height: var(--ds-font-line-heading);
+  }
+
+  .legal__meta {
+    margin: 0 0 var(--ds-space-5);
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .legal__lang {
+    display: flex;
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-2) 0 0;
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+  }
+
+  .legal__lang [aria-current="page"] {
+    color: var(--ds-text-primary);
+    font-weight: var(--ds-font-weight-semibold);
+    text-decoration: none;
+  }
+</style>
+<link rel="alternate" hreflang="en" href="./privacy.html">
+<link rel="alternate" hreflang="ru" href="./privacy.ru.html">
+</head>
+<body>
+<main class="legal">
+  <a class="legal__back" href="./index.html">← A Quiet Lines</a>
+  <nav class="legal__lang" aria-label="Язык страницы">
+    <a href="./privacy.html" hreflang="en" lang="en">EN</a>
+    <span aria-hidden="true">/</span>
+    <a href="./privacy.ru.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
+  </nav>
+  <h1>Приватность</h1>
+  <p class="legal__meta">Обновлено 2026-12-10</p>
+  <div class="ds-prose">
+    <p>A Quiet Lines — статическая офлайн-игра. В ней нет аккаунтов, аналитики, рекламы, трекинговых пикселей и сторонних сервисов, работающих во время игры.</p>
+
+    <h3>Что хранится</h3>
+    <p>Игра хранит четыре небольшие записи в хранилище браузера:</p>
+    <ul>
+      <li><strong>quiet-lines.settings.v1</strong> — тема, уменьшение движения, звук, вибрация и громкость.</li>
+      <li><strong>quiet-lines.save.v1</strong> — текущее поле, счёт, следующие шары и история отмен.</li>
+      <li><strong>quiet-lines.stats.v1</strong> — число начатых и завершённых партий по сложности, рекорд, собранные линии и шары, а также дата последней завершённой игры.</li>
+      <li><strong>quiet-lines.recover.*</strong> — одноразовая защита сессии, которая чинит устаревшую кэшированную сборку.</li>
+    </ul>
+    <p>Ничто из этого не является персональными данными. Записи не покидают устройство и не отправляются на сервер.</p>
+
+    <h3>Сеть</h3>
+    <p>Игра загружает только собственные статические файлы с GitHub Pages. Service worker кэширует оболочку, чтобы последующие визиты работали офлайн. Обращений к аналитике, шрифтам, CDN, музыке и рекламным сервисам нет.</p>
+
+    <h3>Ваш контроль</h3>
+    <p>Если очистить данные сайта в браузере, настройки, сохранённое поле и статистика удалятся. Удаление PWA убирает её кэш. Игра остаётся полностью играбельной, даже если звук и вибрация выключены.</p>
+
+    <h3>Дети</h3>
+    <p>В игре нет чата, аккаунтов, покупок и пользовательского контента. Она подходит для широкой аудитории.</p>
+
+    <h3>Контакты</h3>
+    <p>Это офлайн-проект студии без системы аккаунтов и формы обратной связи. Публичные благодарности перечислены на странице <a href="./credits.ru.html">Благодарности</a>.</p>
+  </div>
+</main>
+</body>
+</html>

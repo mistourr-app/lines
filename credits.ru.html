@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-ds-theme="quiet-lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe4">
+<title>Благодарности — A Quiet Lines</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = 'system';
+    try {
+      var data = JSON.parse(localStorage.getItem('quiet-lines.settings.v1') || 'null');
+      if (data && data.theme) theme = data.theme;
+    } catch (error) {}
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var resolved = theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+    resolved = resolved === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    root.dataset.dsTheme = resolved === 'dark' ? 'quiet-lines-dark' : 'quiet-lines';
+  })();
+</script>
+<link rel="stylesheet" href="./src/styles/base.css">
+<link rel="stylesheet" href="./src/styles/theme-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines-dark.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/quiet-grid.css">
+<style>
+  .legal {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding:
+      max(var(--ds-space-5), env(safe-area-inset-top))
+      max(var(--ds-space-4), env(safe-area-inset-right))
+      var(--ds-layout-bottom-inset)
+      max(var(--ds-space-4), env(safe-area-inset-left));
+  }
+
+  .legal__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-layout-tap-min);
+    color: var(--ds-text-primary);
+    font-size: var(--ds-font-size-md);
+    text-underline-offset: var(--ds-space-1);
+  }
+
+  .legal h1 {
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: var(--ds-font-tracking-tight);
+    line-height: var(--ds-font-line-heading);
+  }
+
+  .legal__meta {
+    margin: 0 0 var(--ds-space-5);
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .legal__lang {
+    display: flex;
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-2) 0 0;
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+  }
+
+  .legal__lang [aria-current="page"] {
+    color: var(--ds-text-primary);
+    font-weight: var(--ds-font-weight-semibold);
+    text-decoration: none;
+  }
+</style>
+<link rel="alternate" hreflang="en" href="./credits.html">
+<link rel="alternate" hreflang="ru" href="./credits.ru.html">
+</head>
+<body>
+<main class="legal">
+  <a class="legal__back" href="./index.html">← A Quiet Lines</a>
+  <nav class="legal__lang" aria-label="Язык страницы">
+    <a href="./credits.html" hreflang="en" lang="en">EN</a>
+    <span aria-hidden="true">/</span>
+    <a href="./credits.ru.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
+  </nav>
+  <h1>Благодарности</h1>
+  <p class="legal__meta">A Quiet Lines · версия 1.0.0</p>
+  <div class="ds-prose">
+    <h3>Игра</h3>
+    <p><strong>A Quiet Lines</strong> — код, текст правил, интерфейсные тексты, заглушки шаров и иконки созданы внутри студии в 2026 году.</p>
+    <p>Вдохновение: публичные правила <em>Color Lines</em> / <em>Lines 98</em>. Код, ассеты, названия и уровни этих продуктов не используются. Реализация написана с нуля.</p>
+
+    <h3>Дизайн-система</h3>
+    <p><strong>Quiet Grid 0.4.8</strong> — общая дизайн-система студии. Компоненты, токены, шрифты и ядро отклика лежат в <code>src/styles/vendor/quiet-grid/</code>.</p>
+    <p>Шрифты: <strong>Inter</strong> и <strong>JetBrains Mono</strong>, лицензия SIL Open Font License 1.1. Тексты лицензий поставляются в папке со шрифтами.</p>
+
+    <h3>Графика</h3>
+    <p>Семь шаров — <strong>заглушки</strong>, нарисованные на CSS. Финальную графику шаров предоставит владелец. Замените семь цветов <code>--lines-ball-*</code> и отрисовку в <code>src/styles/theme-lines.css</code> / <code>board.css</code>, сохранив семь различимых меток или равноценную нецветовую подсказку.</p>
+    <p>Иконки PWA и favicon — внутренние заглушки в той же логике семи шаров.</p>
+
+    <h3>Звук</h3>
+    <p>Файлов музыки и стороннего звука нет. Все звуки синтезируются во время игры ядром отклика Quiet Grid из набора сигналов игры. Лицензий сверх внутреннего кода нет.</p>
+
+    <h3>Среда выполнения</h3>
+    <p>Чистые HTML, CSS и ES-модули. Нет зависимостей во время работы, аналитики, аккаунтов и внешних сервисов. Хостинг — GitHub Pages.</p>
+  </div>
+</main>
+</body>
+</html>

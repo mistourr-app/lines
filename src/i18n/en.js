@@ -153,7 +153,7 @@ const en = {
     dataLine: 'Your games and statistics are stored on this device.',
     resetStatistics: 'Reset statistics',
     credits:
-      'Ball art is a placeholder, drawn in CSS. <a href="./credits.html">Credits</a> · <a href="./privacy.html">Privacy</a>',
+      'Ball art is a placeholder, drawn in CSS. <a href="{creditsUrl}">Credits</a> · <a href="{privacyUrl}">Privacy</a>',
     done: 'Close',
   },
 

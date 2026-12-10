@@ -158,7 +158,7 @@ const ru = {
     dataLine: 'Игры и статистика хранятся на этом устройстве.',
     resetStatistics: 'Сбросить статистику',
     credits:
-      'Шары пока нарисованы в CSS. <a href="./credits.html">Благодарности</a> · <a href="./privacy.html">Приватность</a>',
+      'Шары пока нарисованы в CSS. <a href="{creditsUrl}">Благодарности</a> · <a href="{privacyUrl}">Приватность</a>',
     done: 'Закрыть',
   },
 

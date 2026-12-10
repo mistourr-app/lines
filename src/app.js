@@ -4,7 +4,7 @@ import { BRAND, DS_VERSION, VERSION } from './engine/brand.js';
 import { BALL_MARKS, COLOR_NAMES, PHASE, REASON } from './engine/constants.js';
 import { createGame, move, reachable, undo } from './engine/game.js';
 import { shortestPath } from './engine/board.js';
-import { getLocale, initI18n, plural, t } from './i18n/index.js';
+import { getLocale, initI18n, legalUrl, plural, t } from './i18n/index.js';
 import { loadSettings, saveSettings } from './storage/settings.js';
 import { clearGame, loadGame, saveGame } from './storage/save.js';
 import {
@@ -250,7 +250,10 @@ function localizeStatic(scope = document) {
     node.textContent = t(node.dataset.i18n);
   }
   for (const node of scope.querySelectorAll('[data-i18n-html]')) {
-    node.innerHTML = t(node.dataset.i18nHtml);
+    node.innerHTML = t(node.dataset.i18nHtml, {
+      creditsUrl: legalUrl('credits'),
+      privacyUrl: legalUrl('privacy'),
+    });
   }
   for (const node of scope.querySelectorAll('[data-i18n-aria-label]')) {
     node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));

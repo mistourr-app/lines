@@ -63,11 +63,34 @@
     letter-spacing: var(--ds-font-tracking-wide);
     text-transform: uppercase;
   }
+
+  .legal__lang {
+    display: flex;
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-2) 0 0;
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+  }
+
+  .legal__lang [aria-current="page"] {
+    color: var(--ds-text-primary);
+    font-weight: var(--ds-font-weight-semibold);
+    text-decoration: none;
+  }
 </style>
+<link rel="alternate" hreflang="en" href="./privacy.html">
+<link rel="alternate" hreflang="ru" href="./privacy.ru.html">
 </head>
 <body>
 <main class="legal">
   <a class="legal__back" href="./index.html">← A Quiet Lines</a>
+  <nav class="legal__lang" aria-label="Page language">
+    <a href="./privacy.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    <span aria-hidden="true">/</span>
+    <a href="./privacy.ru.html" hreflang="ru" lang="ru">RU</a>
+  </nav>
   <h1>Privacy</h1>
   <p class="legal__meta">Last updated 2026-12-10</p>
   <div class="ds-prose">

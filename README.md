@@ -2,9 +2,10 @@
 
 Static build of **A Quiet Lines** — five in a row, at your own pace.
 
-- Build: `21fb2603ee`
+- Build: `05f14505db`
 - Version: `1.0.0`
 - Quiet Grid: `0.4.8`
+- Legal: `privacy.html` / `privacy.ru.html`, `credits.html` / `credits.ru.html`
 - Live: https://mistourr-app.github.io/a-quiet-lines/
 
 Verified against live on 2026-12-10 for build `21fb2603ee`: `version.json`,
