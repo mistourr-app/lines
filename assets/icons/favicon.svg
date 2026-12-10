@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Quiet Lines">
+  <rect width="64" height="64" fill="#f3efe4"/>
+  <g fill="none" stroke="#dcd5c4" stroke-width="1">
+    <path d="M7 7h50v50H7zM7 20h50M7 33h50M7 46h50M20 7v50M33 7v50M46 7v50"/>
+  </g>
+  <g stroke="#24231f" stroke-width="1.2">
+    <circle cx="17" cy="47" r="6" fill="#3f6b4f"/>
+    <circle cx="26" cy="38" r="6" fill="#a8863f"/>
+    <circle cx="35" cy="29" r="6" fill="#35617c"/>
+    <circle cx="44" cy="20" r="6" fill="#9c4f3a"/>
+    <circle cx="53" cy="11" r="6" fill="#6f4a66"/>
+  </g>
+</svg>

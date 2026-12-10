@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-ds-theme="quiet-lines" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b18" media="(prefers-color-scheme: dark)">
+<meta name="description" content="A quiet colour-lines puzzle: move one ball, line up five, and keep the board open. Offline, no accounts, no clock.">
+<meta name="application-name" content="A Quiet Lines">
+<meta name="apple-mobile-web-app-title" content="A Quiet Lines">
+<meta name="app-env" content="production">
+<meta name="app-build" content="21fb2603ee">
+<meta name="app-asset" content="3a09e3f7f794">
+<script>
+  /* Resolve the saved theme and language before the first paint: no network, no layout reads. */
+  (function () {
+    var root = document.documentElement;
+    var theme = 'system';
+    var motion = 'system';
+    var lang = 'en';
+    try {
+      var raw = localStorage.getItem('quiet-lines.settings.v1');
+      var data = raw ? JSON.parse(raw) : null;
+      if (data && typeof data === 'object') {
+        theme = data.theme || 'system';
+        motion = data.reduceMotion || 'system';
+        lang = data.lang === 'ru' ? 'ru' : 'en';
+      }
+    } catch (error) {
+      /* Private mode or corrupt data: use the system preference. */
+    }
+    try {
+      var requested = new URLSearchParams(location.search).get('lang');
+      if (requested === 'ru' || requested === 'en') lang = requested;
+    } catch (error) {
+      /* Older browsers: keep the saved language. */
+    }
+    root.lang = lang;
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var resolved = theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+    resolved = resolved === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    root.dataset.dsTheme = resolved === 'dark' ? 'quiet-lines-dark' : 'quiet-lines';
+    var reduced =
+      motion === 'on' ||
+      (motion === 'system' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    root.dataset.motion = reduced ? 'reduced' : 'full';
+  })();
+</script>
+<script>
+  /* A stale service worker can pair new HTML with old JS. Fingerprint the
+     module we are about to run and compare it with the deployed build. */
+  (function () {
+    var buildMeta = document.querySelector('meta[name="app-build"]');
+    var assetMeta = document.querySelector('meta[name="app-asset"]');
+    var build = buildMeta && buildMeta.content;
+    var asset = assetMeta && assetMeta.content;
+    if (!build || build.indexOf('__') === 0 || !window.fetch) return;
+    var recovering = false;
+
+    function hex(buffer) {
+      var bytes = new Uint8Array(buffer);
+      var out = '';
+      for (var i = 0; i < bytes.length; i += 1) {
+        out += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+      }
+      return out;
+    }
+
+    function normalise(text) {
+      return text.replace(/\r\n/g, '\n');
+    }
+
+    function recover(key) {
+      if (recovering) return;
+      recovering = true;
+      var storageKey = 'quiet-lines.recover.' + key;
+      try {
+        if (sessionStorage.getItem(storageKey)) return;
+        sessionStorage.setItem(storageKey, '1');
+      } catch (error) {}
+      var reload = function () { location.reload(); };
+      var unregister = Promise.resolve();
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        unregister = navigator.serviceWorker.getRegistrations()
+          .then(function (registrations) {
+            return Promise.all(registrations.map(function (registration) {
+              return registration.unregister();
+            }));
+          })
+          .catch(function () {});
+      }
+      var dropCaches = Promise.resolve();
+      if ('caches' in window) {
+        dropCaches = caches.keys()
+          .then(function (keys) {
+            return Promise.all(keys.filter(function (name) {
+              return name.indexOf('quiet-lines-') === 0;
+            }).map(function (name) { return caches.delete(name); }));
+          })
+          .catch(function () {});
+      }
+      Promise.all([dropCaches, unregister]).then(reload, reload);
+    }
+
+    function checkAsset() {
+      if (!asset || asset.indexOf('__') === 0) return Promise.resolve();
+      if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve();
+      return fetch('./src/app.js', { cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.text() : null; })
+        .then(function (text) {
+          if (text === null) return null;
+          return crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalise(text)))
+            .then(function (digest) {
+              if (hex(digest).slice(0, 12) !== asset) recover('asset-' + build);
+            });
+        });
+    }
+
+    function checkVersion() {
+      return fetch('./version.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (info) {
+          if (info && info.buildId && info.buildId !== build) {
+            recover('build-' + info.buildId);
+          }
+        });
+    }
+
+    checkAsset()
+      .then(function () { return checkVersion(); })
+      .catch(function () {});
+  })();
+</script>
+<title>A Quiet Lines</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<!-- Canonical order: game CSS → vendor themes → DS bundle. -->
+<link rel="stylesheet" href="./src/styles/base.css">
+<link rel="stylesheet" href="./src/styles/layout.css">
+<link rel="stylesheet" href="./src/styles/stats.css">
+<link rel="stylesheet" href="./src/styles/board.css">
+<link rel="stylesheet" href="./src/styles/effects.css">
+<link rel="stylesheet" href="./src/styles/theme-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines-dark.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/quiet-grid.css">
+</head>
+<body>
+<main id="app">
+  <section id="home-screen" class="screen screen--home ds-home" aria-labelledby="home-brand">
+    <div class="ds-home__inner">
+      <header class="ds-home__brand">
+        <p class="ds-home__kicker">A QUIET</p>
+        <h1 id="home-brand" class="ds-home__wordmark ds-home__wordmark--trim">LINES</h1>
+        <p class="ds-home__tagline" data-i18n="home.tagline">Five in a row, at your own pace.</p>
+      </header>
+
+      <div class="ds-home__actions">
+        <nav class="ds-home__menu" aria-label="Main" data-i18n-aria-label="home.navLabel">
+          <button id="home-continue" class="ds-home__row ds-home__row--primary" type="button" hidden>
+            <span class="ds-home__index" aria-hidden="true">00</span>
+            <span class="ds-home__content">
+              <span id="home-continue-label" class="ds-home__label" data-i18n="home.continue">Continue</span>
+              <span id="home-continue-meta" class="ds-home__meta"></span>
+            </span>
+            <svg class="ds-icon ds-home__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <button id="home-play-5" class="ds-home__row ds-home__row--primary" type="button" data-colors="5">
+            <span class="ds-home__index" aria-hidden="true">01</span>
+            <span class="ds-home__label" data-i18n="difficulties.5">5 colours</span>
+            <svg class="ds-icon ds-home__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button id="home-play-6" class="ds-home__row" type="button" data-colors="6">
+            <span class="ds-home__index" aria-hidden="true">02</span>
+            <span class="ds-home__label" data-i18n="difficulties.6">6 colours</span>
+            <svg class="ds-icon ds-home__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button id="home-play-7" class="ds-home__row" type="button" data-colors="7">
+            <span class="ds-home__index" aria-hidden="true">03</span>
+            <span class="ds-home__label" data-i18n="difficulties.7">7 colours</span>
+            <svg class="ds-icon ds-home__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </nav>
+      </div>
+
+      <footer class="ds-home__footer">
+        <button id="home-stats" class="ds-home__link" type="button" aria-haspopup="dialog" data-i18n="home.statistics">Statistics</button>
+        <span class="ds-home__dot" aria-hidden="true">·</span>
+        <button id="home-settings" class="ds-home__link" type="button" aria-haspopup="dialog" data-i18n="home.settings">Settings</button>
+        <span class="ds-home__dot" aria-hidden="true">·</span>
+        <button id="home-how" class="ds-home__link" type="button" aria-haspopup="dialog" data-i18n="home.howToPlay">How to play</button>
+      </footer>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen screen--game game" tabindex="-1" hidden aria-label="A Quiet Lines game" data-i18n-aria-label="game.screenLabel">
+    <header class="game__top ds-appbar ds-appbar--ruled">
+      <div class="ds-appbar__center">
+        <div class="game__heading">
+          <p class="ds-appbar__title">Lines</p>
+        </div>
+      </div>
+      <div class="ds-appbar__end">
+        <div class="ds-appbar__stat-group" aria-label="Run score" data-i18n-aria-label="game.scoreGroup">
+          <span class="ds-appbar__stat">
+            <span class="ds-appbar__stat-label" data-i18n="game.score">Score</span>
+            <span id="game-score" class="ds-appbar__stat-value">0</span>
+          </span>
+          <span class="ds-appbar__stat">
+            <span class="ds-appbar__stat-label" data-i18n="game.best">Best</span>
+            <span id="game-best" class="ds-appbar__stat-value">0</span>
+          </span>
+        </div>
+        <button id="game-pause" class="ds-icon-button" type="button" aria-label="Pause" data-i18n-aria-label="game.pause">
+          <svg class="ds-icon ds-icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="game__next">
+      <span class="game__next-label" data-i18n="game.next">Next</span>
+      <span id="next-balls" class="game__next-balls" role="img" aria-label="Next colours" data-i18n-aria-label="game.nextColours"></span>
+      <button id="game-undo" class="ds-button ds-button--secondary ds-button--sm game__undo" type="button">
+        <span data-i18n="game.undo">Undo</span>
+        <span id="undo-count" class="game__undo-count" aria-hidden="true">3</span>
+      </button>
+    </div>
+
+    <p id="game-status" class="game__status ds-status ds-status--wrap" role="status" aria-live="polite" data-i18n="status.tap">Tap a ball, then an open square.</p>
+
+    <div class="game__board">
+      <div id="board" class="ds-grid lines-board"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="pause-dialog" class="ds-dialog" data-ds-variant="fullscreen" aria-labelledby="pause-title" aria-describedby="pause-body">
+  <div class="ds-dialog__panel">
+    <div class="ds-pause ds-pause--top">
+      <div class="ds-pause__inner">
+        <h2 id="pause-title" class="ds-pause__title" data-i18n="pause.title">Paused</h2>
+        <p id="pause-meta" class="ds-pause__meta"></p>
+        <p id="pause-body" class="sr-only" data-i18n="pause.description">The board is hidden. Your game is saved on this device.</p>
+        <div class="ds-pause__actions">
+          <button id="pause-resume" class="ds-button ds-button--primary ds-button--block ds-pause__resume" type="button" data-i18n="pause.resume">Resume</button>
+          <div class="ds-pause__grid">
+            <button id="pause-home" class="ds-button ds-button--secondary" type="button" data-i18n="pause.home">Home</button>
+            <button id="pause-restart" class="ds-button ds-button--secondary" type="button" data-i18n="pause.restart">Restart</button>
+          </div>
+        </div>
+        <footer class="ds-pause__links">
+          <button id="pause-stats" class="ds-pause__link" type="button" aria-haspopup="dialog" data-i18n="home.statistics">Statistics</button>
+          <span class="ds-pause__dot" aria-hidden="true">·</span>
+          <button id="pause-settings" class="ds-pause__link" type="button" aria-haspopup="dialog" data-i18n="home.settings">Settings</button>
+          <span class="ds-pause__dot" aria-hidden="true">·</span>
+          <button id="pause-how" class="ds-pause__link" type="button" aria-haspopup="dialog" data-i18n="home.howToPlay">How to play</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="settings-dialog" class="ds-dialog" data-ds-variant="sheet" aria-labelledby="settings-title">
+  <div class="ds-dialog__panel">
+    <header class="ds-dialog__header">
+      <h2 id="settings-title" class="ds-dialog__title" data-i18n="settings.title">Settings</h2>
+      <button id="settings-close" class="ds-icon-button ds-dialog__close" type="button" aria-label="Close settings" data-i18n-aria-label="settings.close">
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="ds-dialog__body">
+      <p class="ds-section-label" data-i18n="settings.languageSection">Language</p>
+      <div class="ds-settings">
+        <div class="ds-setting ds-setting--static">
+          <span class="ds-setting__text">
+            <span class="ds-setting__label" id="setting-language-label" data-i18n="settings.language">Language</span>
+            <span class="ds-setting__helper" data-i18n="settings.languageHelper">Applies immediately.</span>
+          </span>
+          <span class="ds-setting__control">
+            <span class="ds-segmented ds-segmented--inline" role="group" aria-labelledby="setting-language-label">
+              <button class="ds-segmented__button" type="button" data-lang="en" aria-pressed="true">English</button>
+              <button class="ds-segmented__button" type="button" data-lang="ru" aria-pressed="false">Русский</button>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <p class="ds-section-label" data-i18n="settings.appearance">Appearance</p>
+      <div class="ds-settings">
+        <div class="ds-setting ds-setting--static">
+          <span class="ds-setting__text">
+            <span class="ds-setting__label" id="setting-theme-label" data-i18n="settings.theme">Theme</span>
+            <span class="ds-setting__helper" data-i18n="settings.themeHelper">System follows your device.</span>
+          </span>
+          <span class="ds-setting__control">
+            <span class="ds-segmented ds-segmented--inline" role="group" aria-labelledby="setting-theme-label">
+              <button class="ds-segmented__button" type="button" data-setting="theme" data-value="system" aria-pressed="true" data-i18n="settings.themeSystem">System</button>
+              <button class="ds-segmented__button" type="button" data-setting="theme" data-value="light" aria-pressed="false" data-i18n="settings.themeLight">Light</button>
+              <button class="ds-segmented__button" type="button" data-setting="theme" data-value="dark" aria-pressed="false" data-i18n="settings.themeDark">Dark</button>
+            </span>
+          </span>
+        </div>
+        <div class="ds-setting ds-setting--static">
+          <span class="ds-setting__text">
+            <span class="ds-setting__label" id="setting-motion-label" data-i18n="settings.motion">Reduce motion</span>
+            <span class="ds-setting__helper" data-i18n="settings.motionHelper">Turn off movement and fades.</span>
+          </span>
+          <span class="ds-setting__control">
+            <span class="ds-segmented ds-segmented--inline" role="group" aria-labelledby="setting-motion-label">
+              <button class="ds-segmented__button" type="button" data-setting="reduceMotion" data-value="system" aria-pressed="true" data-i18n="settings.motionSystem">System</button>
+              <button class="ds-segmented__button" type="button" data-setting="reduceMotion" data-value="on" aria-pressed="false" data-i18n="settings.motionOn">On</button>
+              <button class="ds-segmented__button" type="button" data-setting="reduceMotion" data-value="off" aria-pressed="false" data-i18n="settings.motionOff">Off</button>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <p class="ds-section-label" data-i18n="settings.soundSection">Sound</p>
+      <div class="ds-settings">
+        <button id="settings-sound" class="ds-setting" type="button" role="switch" aria-checked="true">
+          <span class="ds-setting__text">
+            <span class="ds-setting__label" data-i18n="settings.sound">Sound</span>
+            <span class="ds-setting__helper" data-i18n="settings.soundHelper">Paper taps and quiet line notes.</span>
+          </span>
+          <span class="ds-switch" aria-hidden="true"><span class="ds-switch__knob"></span></span>
+        </button>
+        <button id="settings-haptics" class="ds-setting" type="button" role="switch" aria-checked="true">
+          <span class="ds-setting__text">
+            <span class="ds-setting__label" data-i18n="settings.haptics">Haptics</span>
+            <span class="ds-setting__helper" data-i18n="settings.hapticsHelper">A short pulse on supported phones.</span>
+          </span>
+          <span class="ds-switch" aria-hidden="true"><span class="ds-switch__knob"></span></span>
+        </button>
+        <label class="ds-setting ds-setting--stack ds-setting--static" for="settings-volume">
+          <span class="ds-setting__head">
+            <span class="ds-setting__label" data-i18n="settings.volume">Volume</span>
+            <output id="settings-volume-value" class="ds-range__value" for="settings-volume">80</output>
+          </span>
+          <input id="settings-volume" class="ds-range" type="range" min="0" max="100" step="1" value="80">
+        </label>
+      </div>
+      <p id="settings-haptics-hint" class="settings-hint" hidden></p>
+
+      <p class="ds-section-label" data-i18n="settings.dataSection">Data</p>
+      <p class="settings-hint" data-i18n="settings.dataLine">Your games and statistics are stored on this device.</p>
+      <button id="settings-reset" class="ds-button ds-button--ghost ds-button--block settings__reset" type="button" data-i18n="settings.resetStatistics">Reset statistics</button>
+
+      <p id="settings-build" class="settings-hint settings-build"></p>
+      <p class="settings-hint" data-i18n-html="settings.credits">
+        Ball art is a placeholder, drawn in CSS. <a href="./credits.html">Credits</a> · <a href="./privacy.html">Privacy</a>
+      </p>
+    </div>
+    <footer class="ds-dialog__footer">
+      <button id="settings-done" class="ds-button ds-button--secondary ds-button--block" type="button" data-i18n="settings.done">Close</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="stats-dialog" class="ds-dialog" data-ds-variant="sheet" aria-labelledby="stats-title">
+  <div class="ds-dialog__panel">
+    <header class="ds-dialog__header">
+      <h2 id="stats-title" class="ds-dialog__title" data-i18n="stats.title">Statistics</h2>
+      <button id="stats-close" class="ds-icon-button ds-dialog__close" type="button" aria-label="Close statistics" data-i18n-aria-label="stats.closeAria">
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div id="stats-body" class="ds-dialog__body"></div>
+    <footer class="ds-dialog__footer">
+      <button id="stats-done" class="ds-button ds-button--secondary ds-button--block" type="button" data-i18n="stats.close">Close</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="info-dialog" class="ds-dialog" data-ds-variant="sheet" aria-labelledby="info-title">
+  <div class="ds-dialog__panel">
+    <header class="ds-dialog__header">
+      <h2 id="info-title" class="ds-dialog__title"></h2>
+      <button id="info-close" class="ds-icon-button ds-dialog__close" type="button" aria-label="Close" data-i18n-aria-label="info.close">
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div id="info-body" class="ds-dialog__body ds-prose"></div>
+    <footer class="ds-dialog__footer">
+      <button id="info-done" class="ds-button ds-button--secondary ds-button--block" type="button" data-i18n="info.done">Close</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="confirm-dialog" class="ds-dialog" data-ds-variant="sheet" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <div class="ds-dialog__panel">
+    <header class="ds-dialog__header">
+      <h2 id="confirm-title" class="ds-dialog__title"></h2>
+      <button id="confirm-close" class="ds-icon-button ds-dialog__close" type="button" aria-label="Cancel" data-i18n-aria-label="confirm.close">
+        <svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="ds-dialog__body">
+      <p id="confirm-text" class="ds-dialog__text"></p>
+    </div>
+    <footer class="ds-dialog__footer">
+      <div class="ds-dialog__actions">
+        <button id="confirm-cancel" class="ds-button ds-button--secondary" type="button" data-i18n="confirm.cancel">Cancel</button>
+        <button id="confirm-ok" class="ds-button ds-button--primary" type="button" data-i18n="confirm.ok">Start new</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="result-dialog" class="ds-dialog" data-ds-variant="sheet" aria-labelledby="result-title">
+  <div class="ds-dialog__panel">
+    <div class="ds-dialog__body">
+      <section class="ds-result">
+        <span class="ds-result__rule" aria-hidden="true"></span>
+        <p id="result-kicker" class="ds-result__kicker"></p>
+        <h2 id="result-title" class="ds-result__title" tabindex="-1"></h2>
+        <p id="result-text" class="ds-result__text"></p>
+        <dl class="ds-result__stats">
+          <div class="ds-result__stat">
+            <dt class="ds-result__label" data-i18n="result.score">Score</dt>
+            <dd id="result-score" class="ds-result__value"></dd>
+          </div>
+          <div class="ds-result__stat">
+            <dt class="ds-result__label" data-i18n="result.lines">Lines</dt>
+            <dd id="result-lines" class="ds-result__value"></dd>
+          </div>
+          <div class="ds-result__stat">
+            <dt class="ds-result__label" data-i18n="result.balls">Balls</dt>
+            <dd id="result-balls" class="ds-result__value"></dd>
+          </div>
+        </dl>
+        <p id="result-best" class="ds-result__best"></p>
+      </section>
+    </div>
+    <footer class="ds-dialog__footer">
+      <div class="ds-dialog__actions">
+        <button id="result-home" class="ds-button ds-button--secondary" type="button" data-i18n="result.home">Home</button>
+        <button id="result-new" class="ds-button ds-button--primary" type="button" data-i18n="result.newGame">New game</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<script src="./src/styles/vendor/quiet-grid/quiet-grid.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

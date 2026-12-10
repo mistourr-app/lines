@@ -1,0 +1,171 @@
+.lines-board {
+  position: relative;
+  background: var(--ds-border-grid);
+  touch-action: manipulation;
+}
+
+.lines-cell.is-hidden-ball .lines-ball {
+  opacity: 0;
+}
+
+.lines-cell.is-clearing {
+  background: color-mix(in srgb, var(--ds-accent-primary) 16%, var(--ds-cell-bg));
+  box-shadow: inset 0 0 0 var(--ds-stroke-strong) var(--ds-accent-primary);
+}
+
+.lines-cell.is-clearing .lines-ball {
+  animation: lines-line-hold var(--ds-motion-duration-slow) var(--ds-motion-ease-out);
+}
+
+.lines-cell {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lines-cell.has-ball {
+  cursor: grab;
+}
+
+.lines-cell.is-selected {
+  cursor: grab;
+}
+
+.lines-cell.is-selected .lines-ball {
+  transform: scale(0.92);
+}
+
+.lines-ball {
+  --_ball: var(--lines-ball-0);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      color-mix(in srgb, white 24%, transparent) 0 18%,
+      transparent 42%
+    ),
+    var(--_ball);
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--_ball) 72%, var(--ds-text-primary)),
+    0 0 0 1px color-mix(in srgb, var(--_ball) 65%, transparent);
+  color: var(--lines-ball-mark);
+  line-height: var(--ds-font-line-heading);
+  transition: transform var(--ds-motion-duration-fast) var(--ds-motion-ease-out);
+}
+
+.lines-ball--0 { --_ball: var(--lines-ball-0); }
+.lines-ball--1 { --_ball: var(--lines-ball-1); }
+.lines-ball--2 { --_ball: var(--lines-ball-2); }
+.lines-ball--3 { --_ball: var(--lines-ball-3); }
+.lines-ball--4 { --_ball: var(--lines-ball-4); }
+.lines-ball--5 { --_ball: var(--lines-ball-5); }
+.lines-ball--6 { --_ball: var(--lines-ball-6); }
+
+.lines-ball__mark {
+  display: block;
+  margin-top: 0.04em;
+  color: var(--lines-ball-mark);
+  font-family: var(--ds-font-family-ui);
+  font-size: max(10px, 0.42em);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lines-ball--2 .lines-ball__mark {
+  color: var(--lines-ball-mark-ochre);
+}
+
+/* Reachable empty square: a soft wash plus a small dot. The wash shows the
+   open region at a glance; the dot keeps the state from being colour-only. */
+.lines-cell.is-reachable {
+  background: color-mix(in srgb, var(--ds-accent-primary) 8%, var(--ds-cell-bg));
+}
+
+.lines-cell.is-reachable::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ds-accent-primary);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.lines-cell.is-reachable:focus-visible::after,
+.lines-cell.is-reachable:hover::after {
+  width: 5px;
+  height: 5px;
+  opacity: 0.72;
+}
+
+.lines-cell.is-dropped .lines-ball {
+  animation: lines-ball-drop calc(var(--ds-motion-duration-enter) * 1.4)
+    var(--ds-motion-ease-out);
+}
+
+.lines-cell.is-last .lines-ball {
+  animation: lines-ball-settle var(--ds-motion-duration-base) var(--ds-motion-ease-out);
+}
+
+.lines-cell.is-cleared {
+  animation: lines-cell-clear calc(var(--ds-motion-duration-slow) * 1.2)
+    var(--ds-motion-ease-out);
+}
+
+@keyframes lines-ball-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-18%) scale(0.72);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lines-line-hold {
+  0% {
+    transform: scale(0.94);
+  }
+
+  55% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lines-ball-settle {
+  0% {
+    transform: scale(0.88);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lines-cell-clear {
+  0% {
+    background: color-mix(in srgb, var(--ds-state-success) 22%, var(--ds-cell-bg));
+  }
+
+  100% {
+    background: var(--ds-cell-bg);
+  }
+}

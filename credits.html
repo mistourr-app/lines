@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-ds-theme="quiet-lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe4">
+<title>Credits — A Quiet Lines</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = 'system';
+    try {
+      var data = JSON.parse(localStorage.getItem('quiet-lines.settings.v1') || 'null');
+      if (data && data.theme) theme = data.theme;
+    } catch (error) {}
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var resolved = theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+    resolved = resolved === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    root.dataset.dsTheme = resolved === 'dark' ? 'quiet-lines-dark' : 'quiet-lines';
+  })();
+</script>
+<link rel="stylesheet" href="./src/styles/base.css">
+<link rel="stylesheet" href="./src/styles/theme-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines-dark.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/quiet-grid.css">
+<style>
+  .legal {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding:
+      max(var(--ds-space-5), env(safe-area-inset-top))
+      max(var(--ds-space-4), env(safe-area-inset-right))
+      var(--ds-layout-bottom-inset)
+      max(var(--ds-space-4), env(safe-area-inset-left));
+  }
+
+  .legal__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-layout-tap-min);
+    color: var(--ds-text-primary);
+    font-size: var(--ds-font-size-md);
+    text-underline-offset: var(--ds-space-1);
+  }
+
+  .legal h1 {
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: var(--ds-font-tracking-tight);
+    line-height: var(--ds-font-line-heading);
+  }
+
+  .legal__meta {
+    margin: 0 0 var(--ds-space-5);
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="legal">
+  <a class="legal__back" href="./index.html">← A Quiet Lines</a>
+  <h1>Credits</h1>
+  <p class="legal__meta">A Quiet Lines · version 1.0.0</p>
+  <div class="ds-prose">
+    <h3>Game</h3>
+    <p><strong>A Quiet Lines</strong> — code, rules text, UI copy, placeholder ball art and icons are in-house, 2026.</p>
+    <p>Inspiration: the public rules of <em>Color Lines</em> / <em>Lines 98</em>. No original code, assets, names or levels from those products are used. The implementation is clean-room.</p>
+
+    <h3>Design system</h3>
+    <p><strong>Quiet Grid 0.4.8</strong> — the studio's shared design system. Components, tokens, fonts and the feedback core are vendored under <code>src/styles/vendor/quiet-grid/</code>.</p>
+    <p>Fonts: <strong>Inter</strong> and <strong>JetBrains Mono</strong>, SIL Open Font License 1.1. License texts ship in the vendor fonts folder.</p>
+
+    <h3>Art</h3>
+    <p>The seven balls are <strong>placeholders</strong>, drawn with CSS. The owner supplies the final ball art. Replace the seven <code>--lines-ball-*</code> colours and the paint in <code>src/styles/theme-lines.css</code> / <code>board.css</code>, keeping seven distinguishable marks or an equivalent non-colour cue.</p>
+    <p>PWA icons and the favicon are in-house placeholders built from the same seven-ball language.</p>
+
+    <h3>Audio</h3>
+    <p>No music files and no third-party audio. All sound is synthesised at runtime by the Quiet Grid feedback core using the game's cue kit. No license applies beyond the in-house code.</p>
+
+    <h3>Runtime</h3>
+    <p>Vanilla HTML, CSS and ES modules. No runtime dependencies, no analytics, no accounts, no external services. Hosted on GitHub Pages.</p>
+  </div>
+</main>
+</body>
+</html>

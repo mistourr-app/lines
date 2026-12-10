@@ -1,0 +1,86 @@
+/* Statistics sheet: a local table, no time column. */
+
+.stats {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__table th,
+.stats__table td {
+  padding: var(--ds-space-2) 0;
+  border-bottom: var(--ds-stroke-hair) solid var(--ds-border-line);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.stats__table thead th {
+  padding-right: var(--ds-space-1);
+  color: var(--ds-text-muted);
+  font-family: var(--ds-font-family-mono);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  letter-spacing: var(--ds-font-tracking-wide);
+  line-height: var(--ds-font-line-heading);
+  text-transform: uppercase;
+}
+
+@media (max-width: 379px) {
+  .stats__table thead th {
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-normal);
+  }
+}
+
+.stats__table tbody th {
+  color: var(--ds-text-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.stats__table .stats__num {
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-family-mono);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  text-align: right;
+}
+
+.stats__table .stats__best {
+  font-size: var(--ds-font-size-sm);
+}
+
+.stats__empty {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: var(--ds-space-5);
+  color: var(--ds-text-muted);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-font-line-text);
+}
+
+.stats__empty strong {
+  color: var(--ds-text-primary);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.stats__last {
+  margin-top: var(--ds-space-3);
+  color: var(--ds-text-muted);
+  font-family: var(--ds-font-family-mono);
+  font-size: var(--ds-font-size-xs);
+  letter-spacing: var(--ds-font-tracking-normal);
+  line-height: var(--ds-font-line-heading);
+  text-transform: uppercase;
+}
+
+.settings__reset {
+  margin-top: var(--ds-space-2);
+}

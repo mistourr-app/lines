@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-ds-theme="quiet-lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe4">
+<title>Privacy — A Quiet Lines</title>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = 'system';
+    try {
+      var data = JSON.parse(localStorage.getItem('quiet-lines.settings.v1') || 'null');
+      if (data && data.theme) theme = data.theme;
+    } catch (error) {}
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var resolved = theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+    resolved = resolved === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    root.dataset.dsTheme = resolved === 'dark' ? 'quiet-lines-dark' : 'quiet-lines';
+  })();
+</script>
+<link rel="stylesheet" href="./src/styles/base.css">
+<link rel="stylesheet" href="./src/styles/theme-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/theme-quiet-lines-dark.css">
+<link rel="stylesheet" href="./src/styles/vendor/quiet-grid/quiet-grid.css">
+<style>
+  .legal {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding:
+      max(var(--ds-space-5), env(safe-area-inset-top))
+      max(var(--ds-space-4), env(safe-area-inset-right))
+      var(--ds-layout-bottom-inset)
+      max(var(--ds-space-4), env(safe-area-inset-left));
+  }
+
+  .legal__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-layout-tap-min);
+    color: var(--ds-text-primary);
+    font-size: var(--ds-font-size-md);
+    text-underline-offset: var(--ds-space-1);
+  }
+
+  .legal h1 {
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: var(--ds-font-tracking-tight);
+    line-height: var(--ds-font-line-heading);
+  }
+
+  .legal__meta {
+    margin: 0 0 var(--ds-space-5);
+    color: var(--ds-text-muted);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-xs);
+    letter-spacing: var(--ds-font-tracking-wide);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="legal">
+  <a class="legal__back" href="./index.html">← A Quiet Lines</a>
+  <h1>Privacy</h1>
+  <p class="legal__meta">Last updated 2026-12-10</p>
+  <div class="ds-prose">
+    <p>A Quiet Lines is a static offline game. There are no accounts, no analytics, no ads, no tracking pixels and no third-party runtime services.</p>
+
+    <h3>What is stored</h3>
+    <p>The game keeps four small records in your browser storage:</p>
+    <ul>
+      <li><strong>quiet-lines.settings.v1</strong> — theme, reduced motion, sound, haptics and volume.</li>
+      <li><strong>quiet-lines.save.v1</strong> — the current board, score, next balls and rewind history.</li>
+      <li><strong>quiet-lines.stats.v1</strong> — per-difficulty started/solved counts, best score, lines and balls cleared, and the last completed date.</li>
+      <li><strong>quiet-lines.recover.*</strong> — a one-time session guard that repairs a stale cached build.</li>
+    </ul>
+    <p>None of this is personal data. It never leaves the device and is not sent to a server.</p>
+
+    <h3>Network</h3>
+    <p>The game loads only its own static files from GitHub Pages. The service worker caches the shell so later visits work offline. There are no calls to analytics, fonts, CDNs, music or advertising services.</p>
+
+    <h3>Your control</h3>
+    <p>Clearing site data in your browser removes the settings, saved board and statistics. Uninstalling the PWA removes its cache. The game remains fully playable if all sound and haptics are off.</p>
+
+    <h3>Children</h3>
+    <p>The game has no chat, no accounts, no purchases and no user-generated content. It is suitable for a general audience.</p>
+
+    <h3>Contact</h3>
+    <p>This is an offline studio project with no account system or contact form. The public credits are listed on the <a href="./credits.html">Credits</a> page.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Game-owned palette: seven placeholder balls. The owner replaces the art,
+   not the DS component rules. Raw hex belongs here, never in components. */
+:root,
+[data-ds-theme="quiet-lines"] {
+  --lines-ball-0: #35617c;
+  --lines-ball-1: #3f6b4f;
+  --lines-ball-2: #a8863f;
+  --lines-ball-3: #9c4f3a;
+  --lines-ball-4: #6f4a66;
+  --lines-ball-5: #2f6b63;
+  --lines-ball-6: #6b665a;
+  --lines-ball-mark: #fbf7ee;
+  --lines-ball-mark-ochre: #24231f;
+}
+
+[data-ds-theme="quiet-lines-dark"] {
+  --lines-ball-0: #8fb0c8;
+  --lines-ball-1: #9db28f;
+  --lines-ball-2: #d3ae6a;
+  --lines-ball-3: #d28c77;
+  --lines-ball-4: #c49bbd;
+  --lines-ball-5: #8fbcb2;
+  --lines-ball-6: #b9ad97;
+  --lines-ball-mark: #1c1b18;
+  --lines-ball-mark-ochre: #1c1b18;
+}
