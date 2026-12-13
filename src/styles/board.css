@@ -36,50 +36,27 @@
 
 .lines-ball {
   --_ball: var(--lines-ball-0);
+  --_ball-image: url(../../assets/balls/ball-0.png);
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 78%;
+  display: block;
+  width: 84%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at 32% 28%,
-      color-mix(in srgb, white 24%, transparent) 0 18%,
-      transparent 42%
-    ),
-    var(--_ball);
-  box-shadow:
-    inset 0 -1px 0 color-mix(in srgb, var(--_ball) 72%, var(--ds-text-primary)),
-    0 0 0 1px color-mix(in srgb, var(--_ball) 65%, transparent);
-  color: var(--lines-ball-mark);
-  line-height: var(--ds-font-line-heading);
+  background-image: var(--_ball-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 1px 1px var(--lines-ball-shadow));
   transition: transform var(--ds-motion-duration-fast) var(--ds-motion-ease-out);
 }
 
-.lines-ball--0 { --_ball: var(--lines-ball-0); }
-.lines-ball--1 { --_ball: var(--lines-ball-1); }
-.lines-ball--2 { --_ball: var(--lines-ball-2); }
-.lines-ball--3 { --_ball: var(--lines-ball-3); }
-.lines-ball--4 { --_ball: var(--lines-ball-4); }
-.lines-ball--5 { --_ball: var(--lines-ball-5); }
-.lines-ball--6 { --_ball: var(--lines-ball-6); }
-
-.lines-ball__mark {
-  display: block;
-  margin-top: 0.04em;
-  color: var(--lines-ball-mark);
-  font-family: var(--ds-font-family-ui);
-  font-size: max(10px, 0.42em);
-  font-weight: var(--ds-font-weight-semibold);
-  line-height: 1;
-  pointer-events: none;
-}
-
-.lines-ball--2 .lines-ball__mark {
-  color: var(--lines-ball-mark-ochre);
-}
+.lines-ball--0 { --_ball: var(--lines-ball-0); --_ball-image: url(../../assets/balls/ball-0.png); }
+.lines-ball--1 { --_ball: var(--lines-ball-1); --_ball-image: url(../../assets/balls/ball-1.png); }
+.lines-ball--2 { --_ball: var(--lines-ball-2); --_ball-image: url(../../assets/balls/ball-2.png); }
+.lines-ball--3 { --_ball: var(--lines-ball-3); --_ball-image: url(../../assets/balls/ball-3.png); }
+.lines-ball--4 { --_ball: var(--lines-ball-4); --_ball-image: url(../../assets/balls/ball-4.png); }
+.lines-ball--5 { --_ball: var(--lines-ball-5); --_ball-image: url(../../assets/balls/ball-5.png); }
+.lines-ball--6 { --_ball: var(--lines-ball-6); --_ball-image: url(../../assets/balls/ball-6.png); }
 
 /* Reachable empty square: a soft wash plus a small dot. The wash shows the
    open region at a glance; the dot keeps the state from being colour-only. */

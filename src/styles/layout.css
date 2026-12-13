@@ -66,10 +66,6 @@
   flex: 0 0 auto;
 }
 
-.game__next-balls .lines-ball__mark {
-  font-size: 10px;
-}
-
 .game__undo {
   gap: var(--ds-space-1);
   min-width: 96px;

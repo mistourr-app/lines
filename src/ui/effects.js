@@ -1,5 +1,3 @@
-import { BALL_MARKS } from '../engine/constants.js';
-
 const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
 
 function node(tag, className) {
@@ -11,11 +9,7 @@ function node(tag, className) {
 }
 
 function ballNode(color) {
-  const ball = node('span', `lines-ball lines-ball--${color}`);
-  const mark = node('span', 'lines-ball__mark');
-  mark.textContent = BALL_MARKS[color] ?? '';
-  ball.append(mark);
-  return ball;
+  return node('span', `lines-ball lines-ball--${color}`);
 }
 
 function clamp(value, min, max) {

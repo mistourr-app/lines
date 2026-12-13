@@ -1,10 +1,4 @@
-import {
-  BALL_MARKS,
-  CELLS,
-  COLOR_NAMES,
-  COLS,
-  ROWS,
-} from '../engine/constants.js';
+import { CELLS, COLOR_NAMES, COLS, ROWS } from '../engine/constants.js';
 import { colOf, rowOf } from '../engine/board.js';
 import { t } from '../i18n/index.js';
 
@@ -13,10 +7,6 @@ function ballElement(color) {
   ball.className = `lines-ball lines-ball--${color}`;
   ball.setAttribute('aria-hidden', 'true');
   ball.setAttribute('data-ds-animate', '');
-  const mark = document.createElement('span');
-  mark.className = 'lines-ball__mark';
-  mark.textContent = BALL_MARKS[color];
-  ball.append(mark);
   return ball;
 }
 

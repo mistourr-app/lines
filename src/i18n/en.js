@@ -17,7 +17,7 @@ const howToPlay = `
   <li>Three rewinds are available. The board is saved as you play.</li>
 </ul>
 <p>The game ends when the board is full. <strong>Score</strong> and <strong>best</strong> stay on this device.</p>
-<p>Colour is not the only cue: every ball carries a small mark. Settings can reduce motion and turn sound or haptics off.</p>
+<p>Colours are announced in each ball's screen-reader label. Settings can reduce motion and turn sound or haptics off.</p>
 `;
 
 const en = {
@@ -76,13 +76,13 @@ const en = {
   },
 
   colours: {
-    blue: 'Blue',
+    cyan: 'Cyan',
     green: 'Green',
-    ochre: 'Ochre',
-    brick: 'Brick',
-    plum: 'Plum',
-    teal: 'Teal',
-    stone: 'Stone',
+    yellow: 'Yellow',
+    red: 'Red',
+    pink: 'Pink',
+    white: 'White',
+    blue: 'Blue',
   },
 
   board: {
@@ -153,7 +153,7 @@ const en = {
     dataLine: 'Your games and statistics are stored on this device.',
     resetStatistics: 'Reset statistics',
     credits:
-      'Ball art is a placeholder, drawn in CSS. <a href="{creditsUrl}">Credits</a> · <a href="{privacyUrl}">Privacy</a>',
+      'Ball art was drawn for A Quiet Lines. <a href="{creditsUrl}">Credits</a> · <a href="{privacyUrl}">Privacy</a>',
     done: 'Close',
   },
 

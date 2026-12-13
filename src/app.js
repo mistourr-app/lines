@@ -1,7 +1,7 @@
 import { createFeedback } from './styles/vendor/quiet-grid/quiet-grid-feedback.js';
 import { BUILD_ID, BUILD_STAMPED } from './build.js';
 import { BRAND, DS_VERSION, VERSION } from './engine/brand.js';
-import { BALL_MARKS, COLOR_NAMES, PHASE, REASON } from './engine/constants.js';
+import { COLOR_NAMES, PHASE, REASON } from './engine/constants.js';
 import { createGame, move, reachable, undo } from './engine/game.js';
 import { shortestPath } from './engine/board.js';
 import { getLocale, initI18n, legalUrl, plural, t } from './i18n/index.js';
@@ -296,10 +296,6 @@ function renderNext(queue = null) {
     const ball = document.createElement('span');
     ball.className = `lines-ball lines-ball--${color}`;
     ball.setAttribute('aria-hidden', 'true');
-    const mark = document.createElement('span');
-    mark.className = 'lines-ball__mark';
-    mark.textContent = BALL_MARKS[color];
-    ball.append(mark);
     nextBalls.append(ball);
   }
 }

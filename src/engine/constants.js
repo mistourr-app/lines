@@ -21,19 +21,16 @@ export const REASON = Object.freeze({
 
 export const SAVE_VERSION = 1;
 
-/** Seven quiet placeholder colours. The owner supplies the final ball art. */
+/** Seven colours in the owner's ball-art order (left to right in Figma). */
 export const COLOR_NAMES = Object.freeze([
-  'blue',
+  'cyan',
   'green',
-  'ochre',
-  'brick',
-  'plum',
-  'teal',
-  'stone',
+  'yellow',
+  'red',
+  'pink',
+  'white',
+  'blue',
 ]);
-
-/** Non-colour marks keep the seven balls distinguishable without hue alone. */
-export const BALL_MARKS = Object.freeze(['•', '○', '+', '×', '△', '□', '—']);
 
 /** Classic Lines 98 table: 5→10, 6→12, 7→18, 8→28, 9→42. */
 export const SCORE_TABLE = Object.freeze({
